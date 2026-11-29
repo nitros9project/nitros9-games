@@ -6,7 +6,8 @@ ObjAnimStep         lda       <$27,u    ; cel animation delay counter
                     lda       <$25,u    ; object flags
                     bita      #$40      ; random animation flag set?
                     beq       AnimStepRet ; skip random if not set
-AnimStepRoll        ifne      WILDBITS
+AnimStepRoll        equ       *
+                    ifne      WILDBITS
                     bsr       InitRandSeed ; seed/advance random generator
                     else
                     lbsr      InitRandSeed ; seed/advance random generator
